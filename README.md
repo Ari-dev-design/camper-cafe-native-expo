@@ -1,50 +1,191 @@
-# Welcome to your Expo app 👋
+# Camper Café Native Expo
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+## Descripción
 
-## Get started
+Aplicación móvil desarrollada con React Native y Expo, migrada desde una aplicación web React original. Permite gestionar un menú de cafetería con funcionalidades completas de CRUD (Crear, Leer, Actualizar, Eliminar) para categorías y productos.
 
-1. Install dependencies
+## Objetivo del Proyecto
+
+Convertir una aplicación React web a React Native manteniendo la misma funcionalidad y diseño conceptual, adaptando la interfaz y el comportamiento al entorno móvil sin perder la estructura lógica del proyecto original.
+
+## Plataformas Soportadas
+
+- Web: http://localhost
+- Android: Dispositivos físicos
+- Emuladores: Android APK (Bluestacks / Expo Go)
+- Acceso remoto: Mediante túneles de Expo
+
+## Diferencias Clave: React Web vs React Native
+
+| Característica   | React Web                | React Native                 |
+| ---------------- | ------------------------ | ---------------------------- |
+| **Elementos UI** | `div`, `span`, `h1`, `p` | `View`, `Text`, `ScrollView` |
+| **Estilos**      | CSS / SCSS               | `StyleSheet.create()`        |
+| **DOM**          | Acceso directo al DOM    | No existe DOM                |
+| **Eventos**      | `onClick`                | `onPress`                    |
+| **Navegación**   | React Router             | Expo Router                  |
+| **API Calls**    | `fetch`                  | `fetch` (sin cambios)        |
+
+## Estructura del Proyecto
+
+```
+camper-cafe-native-expo/
+├── app/
+│   ├── _layout.tsx          # Layout global de la aplicación
+│   ├── index.tsx            # Pantalla principal
+│   └── components/
+│       └── menu/
+│           ├── MenuItem.tsx     # Componente de producto individual
+│           └── MenuSection.tsx  # Componente de categoría
+├── assets/                  # Recursos (imágenes, fuentes, etc.)
+├── App.config.js           # Configuración de Expo
+└── App.js                  # Componente raíz
+```
+
+## Instalación y Configuración
+
+### Prerrequisitos
+
+- Node.js instalado
+- npm o yarn
+
+### Pasos de Instalación
+
+1. **Instalar Expo CLI globalmente**
 
    ```bash
+   npm install -g expo-cli
+   ```
+
+2. **Crear el proyecto**
+
+   ```bash
+   npx create-expo-app camper-cafe-native-expo
+   ```
+
+3. **Instalar dependencias**
+
+   ```bash
+   cd camper-cafe-native-expo
    npm install
    ```
 
-2. Start the app
-
+4. **Iniciar el proyecto**
    ```bash
    npx expo start
    ```
 
-In the output, you'll find options to open the app in a
+## Componentes Principales
 
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
+### App.js
 
-You can start developing by editing the files inside the **app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
+Componente principal que:
 
-## Get a fresh project
+- Carga categorías y productos desde la API
+- Gestiona el estado global de la aplicación
+- Permite crear y eliminar categorías
+- Muestra la interfaz con `ImageBackground`
 
-When you're ready, run:
+### Index.tsx
 
-```bash
-npm run reset-project
+Pantalla principal que:
+
+- Implementa el CRUD completo de categorías y productos
+- Gestiona el estado con `useState`
+- Obtiene datos con `useEffect`
+- Delega la gestión de categorías a `MenuSection`
+
+### MenuSection.tsx
+
+Gestiona cada categoría del menú:
+
+- Edición del nombre de la categoría
+- Eliminación de categorías
+- Lista interactiva de productos
+- Formulario para crear nuevos productos
+
+### MenuItem.tsx
+
+Gestiona productos individuales:
+
+- Vista normal: nombre, precio y botones
+- Vista de edición: campos editables
+- Funcionalidades de guardar/cancelar
+
+### \_layout.tsx
+
+Layout global que:
+
+- Envuelve todas las pantallas con `<Slot />`
+- Aplica imagen de fondo común
+- Define estilos base de la aplicación
+
+## Migración de Estilos
+
+Los estilos CSS tradicionales se migraron a `StyleSheet.create()`:
+
+**Antes (CSS):**
+
+```css
+.panel {
+  background: #fff;
+  padding: 20px;
+}
 ```
 
-This command will move the starter code to the **app-example** directory and create a blank **app** directory where you can start developing.
+**Después (React Native):**
 
-## Learn more
+```javascript
+const styles = StyleSheet.create({
+  panel: {
+    backgroundColor: "#fff",
+    padding: 20,
+  },
+});
+```
 
-To learn more about developing your project with Expo, look at the following resources:
+### Consideraciones de Estilo
 
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
+- No se admiten clases CSS
+- No hay selectores complejos (`.panel > input`)
+- No hay media queries tradicionales
+- Propiedades en camelCase (`backgroundColor`)
+- Sistema de diseño fluido para móviles
 
-## Join the community
+## Sustitución de Elementos HTML
 
-Join our community of developers creating universal apps.
+| HTML           | React Native       |
+| -------------- | ------------------ |
+| `<div>`        | `<View>`           |
+| `<h1>`, `<p>`  | `<Text>`           |
+| `<button>`     | `<Pressable>`      |
+| `<input>`      | `<TextInput>`      |
+| `<ul>`, `<li>` | `<View>` repetidos |
+| Scroll areas   | `<ScrollView>`     |
 
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+## 🔌 Configuración de Red
+
+El archivo `App.config.js` incluye configuración especial para Android que permite:
+
+- Conexiones HTTP personalizadas
+- Comunicación con APIs externas
+- Configuración de seguridad de red mediante `network_security_config.xml`
+
+## Funcionalidades
+
+- CRUD completo de categorías
+- CRUD completo de productos
+- Interfaz adaptada a móvil
+- Navegación basada en archivos con Expo Router
+- Visualización de datos en formato JSON
+- Diseño con imagen de fondo personalizada
+
+## Autor
+
+**Aridane Quevedo Cabrera**
+
+## Historial
+
+- **13/11/2025**: Versión inicial del proyecto
+
+---

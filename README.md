@@ -163,7 +163,7 @@ const styles = StyleSheet.create({
 | `<ul>`, `<li>` | `<View>` repetidos |
 | Scroll areas   | `<ScrollView>`     |
 
-## 🔌 Configuración de Red
+##  Configuración de Red
 
 El archivo `App.config.js` incluye configuración especial para Android que permite:
 
